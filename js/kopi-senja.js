@@ -83,6 +83,7 @@ if (ringkasanEl) {
 
     saveCart(cart);
     renderRingkasanKeranjang();
+    window.dispatchEvent(new CustomEvent("cart-changed"));
   });
 }
 

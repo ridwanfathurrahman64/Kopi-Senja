@@ -113,6 +113,9 @@ section.page-section {
   overflow: hidden;
   box-shadow: 0 0.5rem 1.5rem rgba(43, 26, 18, 0.08);
 }
+#menu-catalog h4 {
+  color: var(--espresso);
+}
 .harga {
   color: var(--amber);
   font-weight: 700;
@@ -132,6 +135,32 @@ footer a {
   bottom: 1rem;
   right: 1rem;
   z-index: 2000;
+}
+body.mode-pesan {
+  padding-bottom: 110px;
+}
+.cart-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030;
+  background: var(--espresso);
+  color: #fff;
+  padding: 14px 20px;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
+}
+@media (max-width: 575.98px) {
+  .cart-bar .container {
+    align-items: center;
+  }
+  .cart-bar .btn {
+    padding: 0.65rem 1rem;
+    font-size: 0.85rem;
+  }
+  .menu-card img {
+    height: 150px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html {
