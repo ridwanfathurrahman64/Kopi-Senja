@@ -1,81 +1,126 @@
 // 1. Ganti dengan URL Web App Google Apps Script (berakhiran /exec)
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzRnVZfW_xFKCfyzAPVIxPk6SWl597c5o3m7M8VbN_AWI6sB9ugSa6MxoY3BoqauZKe_Q/exec";
 
-// 2. Data menu (isi nama file foto di dalam folder assets/img/)
-const menu = [
-  // Kopi Susu & Espresso Based
-  ["Kopi Susu Senja", "Rp22.000", "assets/img-kopi-senja/kopi-susu-senja.jpg"],
-  ["Kopi Susu Gula Aren", "Rp23.000", "assets/img-kopi-senja/kopi-susu-gula-aren.jpg"],
-  ["Americano", "Rp18.000", "assets/img-kopi-senja/americano.jpg"],
-  ["Caffe Latte", "Rp24.000", "assets/img-kopi-senja/caffe-latte.jpg"],
-  ["Cappuccino", "Rp23.000", "assets/img-kopi-senja/cappuccino.jpg"],
-  ["Caramel Macchiato", "Rp26.000", "assets/img-kopi-senja/caramel-macchiato.jpg"],
-  ["Caffe Mocha", "Rp25.000", "assets/img-kopi-senja/caffe-mocha.jpg"],
-  ["Es Kopi Pandan", "Rp24.000", "assets/img-kopi-senja/es-kopi-pandan.jpg"],
-  ["Cold Brew Senja", "Rp24.000", "assets/img-kopi-senja/cold-brew-senja.jpg"],
-  ["Affogato", "Rp26.000", "assets/img-kopi-senja/affogato.jpg"],
-
-  // Manual Brew
-  ["V60 Single Origin", "Rp25.000", "assets/img-kopi-senja/V60-single-origin.jpg"],
-  ["Japanese Iced Coffee", "Rp26.000", "assets/img-kopi-senja/japanese-iced-coffee.jpg"],
-
-  // Non-Kopi & Teh
-  ["Matcha Latte", "Rp25.000", "assets/img-kopi-senja/matcha-latte.jpg"],
-  ["Dark Chocolate", "Rp24.000", "assets/img-kopi-senja/dark-chocolate.png"],
-  ["Red Velvet Latte", "Rp24.000", "assets/img-kopi-senja/red-velvet-latte.jpg"],
-  ["Es Teh Lemon", "Rp15.000", "assets/img-kopi-senja/es-teh-lemon.jpg"],
-  ["Lychee Tea", "Rp18.000", "assets/img-kopi-senja/lychee-tea.jpg"],
-
-  // Camilan / Pastry
-  ["Butter Croissant", "Rp20.000", "assets/img-kopi-senja/butter-croisant.jpg"],
-  ["Cinnamon Roll", "Rp22.000", "assets/img-kopi-senja/cinnamon-roll.jpg"],
-  ["Kentang Goreng", "Rp18.000", "assets/img-kopi-senja/kentang-goreng.jpeg"],
-];
-
-const menuSelect = document.getElementById("o-menu");
-if (menuSelect) {
-  menuSelect.insertAdjacentHTML("beforeend", menu.map(([name]) => `<option value="${name}">${name}</option>`).join(""));
+// 1. Tampilkan Toast Notifikasi
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  const msgEl = document.getElementById("toast-msg");
+  if (!el || !msgEl) return alert(msg);
+  msgEl.textContent = msg;
+  new bootstrap.Toast(el).show();
 }
 
-const menuGrid = document.getElementById("menu-grid");
-if (menuGrid) {
-  menuGrid.innerHTML = menu
-    .map(
-      ([n, h, img]) => `
-        <div class="col-sm-6 col-lg-3"><div class="card menu-card h-100">
-            <img src="${img}" class="card-img-top" alt="${n}" loading="lazy"
-                 onerror="this.style.display='none'" />
-            <div class="card-body d-flex justify-content-between align-items-center">
-                <h5 class="card-title mb-0">${n}</h5><span class="harga">${h}</span>
-            </div></div></div>`,
-    )
+// 2. Render Ringkasan Keranjang di Form Pemesanan Online
+const ringkasanEl = document.getElementById("ringkasan-keranjang");
+const hiddenMenu = document.getElementById("hidden-pilihan-menu");
+const hiddenJumlah = document.getElementById("hidden-jumlah-total");
+const hiddenTotalHarga = document.getElementById("hidden-total-harga");
+
+function renderRingkasanKeranjang() {
+  if (!ringkasanEl) return;
+  const cart = getCart();
+  const items = Object.entries(cart);
+
+  if (items.length === 0) {
+    ringkasanEl.innerHTML = "Belum ada menu yang dipilih.";
+    if (hiddenMenu) hiddenMenu.value = "";
+    if (hiddenJumlah) hiddenJumlah.value = "";
+    if (hiddenTotalHarga) hiddenTotalHarga.value = "";
+    return;
+  }
+
+  let daftarTeks = [];
+  let totalItem = 0;
+  let totalHarga = 0;
+
+  const rowsHtml = items
+    .map(([nama, qty]) => {
+      const subtotal = cariHargaMenu(nama) * qty;
+      daftarTeks.push(`${nama} (${qty}x)`);
+      totalItem += qty;
+      totalHarga += subtotal;
+      return `
+      <div class="d-flex justify-content-between align-items-center text-dark mb-2 gap-2">
+        <span class="me-auto">${nama}</span>
+        <div class="btn-group btn-group-sm" role="group">
+          <button type="button" class="btn btn-outline-secondary btn-cart-min" data-nama="${nama}">-</button>
+          <span class="btn btn-light disabled text-dark border">${qty}</span>
+          <button type="button" class="btn btn-outline-secondary btn-cart-plus" data-nama="${nama}">+</button>
+        </div>
+        <span style="min-width: 78px; text-align: right;">${formatRupiah(subtotal)}</span>
+        <button type="button" class="btn btn-outline-danger btn-sm py-0 px-2 btn-cart-del" data-nama="${nama}" title="Hapus">&times;</button>
+      </div>`;
+    })
     .join("");
+
+  ringkasanEl.innerHTML = `${rowsHtml}
+    <hr class="my-2" />
+    <div class="d-flex justify-content-between text-dark fw-bold">
+      <span>Total Harga</span>
+      <span>${formatRupiah(totalHarga)}</span>
+    </div>`;
+
+  if (hiddenMenu) hiddenMenu.value = daftarTeks.join(", ");
+  if (hiddenJumlah) hiddenJumlah.value = totalItem;
+  if (hiddenTotalHarga) hiddenTotalHarga.value = formatRupiah(totalHarga);
 }
 
-// 3. Kirim formulir ke Google Sheets
-const toastEl = document.getElementById("toast");
-const toast = toastEl ? new bootstrap.Toast(toastEl) : null;
-const say = (m) => {
-  if (!toast) return;
-  document.getElementById("toast-msg").textContent = m;
-  toast.show();
-};
+// Event tombol -, +, dan hapus (x) langsung di dalam ringkasan form
+if (ringkasanEl) {
+  ringkasanEl.addEventListener("click", (e) => {
+    const nama = e.target.dataset.nama;
+    if (!nama) return;
+    const cart = getCart();
 
-document.querySelectorAll(".sheet-form").forEach((f) =>
+    if (e.target.classList.contains("btn-cart-plus")) {
+      cart[nama] = (cart[nama] || 0) + 1;
+    } else if (e.target.classList.contains("btn-cart-min")) {
+      cart[nama] = (cart[nama] || 0) - 1;
+      if (cart[nama] <= 0) delete cart[nama];
+    } else if (e.target.classList.contains("btn-cart-del")) {
+      delete cart[nama];
+    }
+
+    saveCart(cart);
+    renderRingkasanKeranjang();
+  });
+}
+
+renderRingkasanKeranjang();
+
+// 3. Kirim Form ke Google Sheets
+document.querySelectorAll(".sheet-form").forEach((f) => {
   f.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (SCRIPT_URL.startsWith("GANTI")) return say("URL Apps Script belum diisi.");
-    const btn = f.querySelector("button[type=submit]");
+
+    // Cek jika Pemesanan Online tapi keranjang masih kosong
+    if (f.dataset.sheet === "Pemesanan Online" && (!hiddenMenu || !hiddenMenu.value)) {
+      showToast("Pilih minimal 1 menu di katalog terlebih dahulu.");
+      return;
+    }
+
+    const btn = f.querySelector('button[type="submit"]');
+    const teksAsli = btn.textContent;
     btn.disabled = true;
+    btn.textContent = "Mengirim...";
+
     const data = new URLSearchParams(new FormData(f));
     data.append("sheet", f.dataset.sheet);
+
     try {
-      await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: data });
-      say("Pesanan terkirim. Kami hubungi lewat WhatsApp.");
+      await fetch(SCRIPT_URL, { method: "POST", body: data, mode: "no-cors" });
+      showToast("Pesanan berhasil dikirim! Kami akan segera menghubungimu.");
       f.reset();
+
+      if (f.dataset.sheet === "Pemesanan Online") {
+        localStorage.removeItem(CART_KEY);
+        renderRingkasanKeranjang();
+      }
     } catch (err) {
-      say("Gagal mengirim. Coba lagi.");
+      showToast("Gagal mengirim pesanan. Periksa koneksi internetmu.");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = teksAsli;
     }
-    btn.disabled = false;
-  }),
-);
+  });
+});
