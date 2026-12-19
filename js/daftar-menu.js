@@ -36,6 +36,9 @@ if (catalogEl && filterEl) {
 
     cartCountEl.textContent = `${totalItem} item dipilih`;
     cartTotalEl.textContent = `Total: ${formatRupiah(totalHarga)}`;
+    cartCountEl.classList.remove("cart-count-bump");
+    void cartCountEl.offsetWidth;
+    cartCountEl.classList.add("cart-count-bump");
 
     if (cartBarEl) {
       cartBarEl.classList.toggle(
@@ -115,15 +118,22 @@ if (catalogEl && filterEl) {
 
     const nama = event.target.dataset.nama;
     if (!nama) return;
+    let aksi = "";
 
     if (
       event.target.classList.contains("btn-add") ||
       event.target.classList.contains("btn-plus")
     ) {
       cart[nama] = (cart[nama] || 0) + 1;
+      aksi = "ditambahkan";
     } else if (event.target.classList.contains("btn-min")) {
       cart[nama] = (cart[nama] || 0) - 1;
-      if (cart[nama] <= 0) delete cart[nama];
+      if (cart[nama] <= 0) {
+        delete cart[nama];
+        aksi = "dihapus";
+      } else {
+        aksi = "dikurangi";
+      }
     }
 
     saveCart(cart);
@@ -131,6 +141,16 @@ if (catalogEl && filterEl) {
 
     if (typeof renderRingkasanKeranjang === "function") {
       renderRingkasanKeranjang();
+    }
+
+    if (typeof showToast === "function") {
+      const pesan =
+        aksi === "ditambahkan"
+          ? `${nama} ditambahkan ke keranjang.`
+          : aksi === "dihapus"
+            ? `${nama} dihapus dari keranjang.`
+            : `${nama} dikurangi di keranjang.`;
+      showToast(pesan);
     }
   });
 

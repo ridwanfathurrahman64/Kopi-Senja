@@ -11,8 +11,7 @@
     <!-- Font Awesome icons (free version)-->
     <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
     <!-- Google fonts-->
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css" />
-    <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
     <!-- Core theme CSS (includes Bootstrap)-->
     <link href="css/styles.css" rel="stylesheet" />
     <link href="css/kopi-senja.css" rel="stylesheet" />
@@ -45,39 +44,58 @@
     <!-- JUMBOTRON -->
     <header class="masthead">
       <div class="container">
-        <h1>Selamat Datang di Kopi Senja</h1>
-        <p class="lead mb-4">Kopi hangat untuk sore yang pelan. Menu, jam buka, lokasi, dan pemesanan ada di satu halaman.</p>
-        <a class="btn btn-amber btn-lg" href="#daftar-menu">Lihat Menu</a>
+        <div class="hero-content reveal">
+          <span class="hero-eyebrow">Kopi hangat untuk setiap suasana</span>
+          <h1>Selamat Datang di <span>Kopi Senja</span></h1>
+          <p class="lead mb-4">Nikmati racikan kopi pilihan, camilan lezat, dan layanan pemesanan yang praktis dalam satu tempat.</p>
+          <div class="hero-actions">
+            <a class="btn btn-amber btn-lg" href="#daftar-menu">Lihat Menu <span aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-glass btn-lg" href="#pemesanan-online">Pesan Sekarang</a>
+          </div>
+        </div>
+        <a class="hero-scroll" href="#tentang" aria-label="Lihat tentang Kopi Senja">
+          <span>Gulir untuk melihat</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </a>
       </div>
     </header>
 
     <!-- TENTANG KAMI -->
-    <section class="page-section" id="tentang">
+    <section class="page-section about-section" id="tentang">
       <div class="container">
-        <h2 class="section-heading text-center mb-5">Tentang Kami</h2>
+        <div class="section-heading-wrap text-center">
+          <span class="section-eyebrow">Cerita Kopi Senja</span>
+          <h2 class="section-heading mb-2">Tentang Kami</h2>
+          <p>Hangat, sederhana, dan dibuat untuk dinikmati bersama.</p>
+        </div>
         <div class="row g-5 align-items-center">
-          <div class="col-lg-6">
-            <p>Kopi Senja adalah kedai kopi dengan satu gerai dan enam orang tim. Kamu bisa minum di tempat (<i>dine-in</i>) atau membawa pulang pesananmu (<i>takeaway</i>).</p>
-            <h4 class="mt-4">Jam buka</h4>
-            <table class="table table-borderless w-auto">
-              <tr>
-                <td>Senin – Jumat</td>
-                <td>10.00 – 22.00 WIB</td>
-              </tr>
-              <tr>
-                <td>Sabtu – Minggu</td>
-                <td>11.00 – 22.00 WIB</td>
-              </tr>
-              <tr>
-                <td>Tanggal Merah/Hari Besar</td>
-                <td>11.00 – 21.00 WIB</td>
-              </tr>
-            </table>
-            <h4 class="mt-4">Lokasi</h4>
-            <p>Pakuwon Mall Jogja, Jl. Ring Road Utara Sanggrahan Lt UG-48</p>
+          <div class="col-lg-6 about-copy">
+            <p class="about-lead">Kopi Senja adalah kedai kopi dengan satu gerai dan enam orang tim. Pilih menikmati kopi di tempat atau membawanya pulang.</p>
+            <div class="about-info-grid">
+              <div class="about-info-card">
+                <span class="about-icon"><i class="fa-solid fa-clock"></i></span>
+                <div>
+                  <h4>Jam Buka</h4>
+                  <div class="open-status open-status-loading" id="open-status">
+                    <span class="open-status-dot"></span>
+                    <span id="open-status-text">Memeriksa status</span>
+                  </div>
+                  <p>Senin – Jumat <strong>10.00–22.00</strong></p>
+                  <p>Sabtu – Minggu <strong>11.00–22.00</strong></p>
+                  <p>Hari Besar <strong>11.00–21.00</strong></p>
+                </div>
+              </div>
+              <div class="about-info-card">
+                <span class="about-icon"><i class="fa-solid fa-location-dot"></i></span>
+                <div>
+                  <h4>Lokasi</h4>
+                  <p>Pakuwon Mall Jogja, Jl. Ring Road Utara Sanggrahan Lt UG-48</p>
+                </div>
+              </div>
+            </div>
           </div>
           <div class="col-lg-6">
-            <div class="ratio ratio-4x3 rounded-4 overflow-hidden shadow">
+            <div class="map-card ratio ratio-4x3">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3026.7371259060305!2d110.39665527357948!3d-7.759110692260009!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a595458655111%3A0xf9bf4259ff460932!2sSENJA%20MEMORIES%20coffee!5e1!3m2!1sen!2sid!4v1797330828454!5m2!1sen!2sid"
                 width="600"
@@ -94,10 +112,13 @@
     </section>
 
     <!-- PEMESANAN ACARA -->
-    <section class="page-section bg-crema" id="pemesanan-acara">
-      <div class="container" style="max-width: 720px">
-        <h2 class="section-heading text-center">Pemesanan Acara</h2>
-        <p class="text-center mb-4">Isi formulir, kami hubungi lewat WhatsApp untuk konfirmasi.</p>
+    <section class="page-section bg-crema order-section" id="pemesanan-acara">
+      <div class="container order-container">
+        <div class="section-heading-wrap text-center">
+          <span class="section-eyebrow">Layani Acara Istimewa</span>
+          <h2 class="section-heading mb-2">Pemesanan Acara</h2>
+          <p>Isi formulir dan tim kami akan menghubungi Anda melalui WhatsApp.</p>
+        </div>
         <form class="form-card sheet-form" data-sheet="Pemesanan Acara">
           <div class="mb-3">
             <label class="form-label" for="a-nama">Nama Lengkap</label>
@@ -132,10 +153,13 @@
     </section>
 
     <!-- PEMESANAN ONLINE -->
-    <section class="page-section" id="pemesanan-online">
-      <div class="container" style="max-width: 720px">
-        <h2 class="section-heading text-center">Pemesanan Online</h2>
-        <p class="text-center mb-4">Pesan dari rumah, ambil atau kami antar.</p>
+    <section class="page-section order-section online-section" id="pemesanan-online">
+      <div class="container order-container">
+        <div class="section-heading-wrap text-center">
+          <span class="section-eyebrow">Pesan Lebih Praktis</span>
+          <h2 class="section-heading mb-2">Pemesanan Online</h2>
+          <p>Pilih menu favorit, tentukan metode pengambilan, lalu kirim pesanan.</p>
+        </div>
         <form class="form-card sheet-form" data-sheet="Pemesanan Online">
           <div class="mb-3">
             <label class="form-label" for="o-nama">Nama Lengkap</label>
@@ -175,12 +199,17 @@
     </section>
 
     <!-- SEWA STALL -->
-    <section class="page-section bg-crema" id="sewa-stall">
+    <section class="page-section bg-crema stall-section" id="sewa-stall">
       <div class="container">
-        <h2 class="section-heading text-center mb-5">Sewa Stall Pernikahan</h2>
+        <div class="section-heading-wrap text-center">
+          <span class="section-eyebrow">Coffee Stall untuk Hari Istimewa</span>
+          <h2 class="section-heading mb-2">Sewa Stall Pernikahan</h2>
+          <p>Pilih paket yang sesuai dengan jumlah tamu dan suasana acara Anda.</p>
+        </div>
         <div class="row g-4 justify-content-center">
           <div class="col-md-5">
             <div class="paket h-100 text-center">
+              <span class="paket-badge">Pilihan Ringkas</span>
               <h3>Paket Senja</h3>
               <p class="mb-1">Kapasitas hingga 100 tamu</p>
               <p class="harga fs-3">Rp2.500.000</p>
@@ -190,6 +219,7 @@
           </div>
           <div class="col-md-5">
             <div class="paket h-100 text-center">
+              <span class="paket-badge paket-badge-populer">Paling Populer</span>
               <h3>Paket Fajar</h3>
               <p class="mb-1">Kapasitas hingga 250 tamu</p>
               <p class="harga fs-3">Rp5.500.000</p>
@@ -204,8 +234,11 @@
     <!-- DAFTAR MENU -->
     <section class="page-section" id="daftar-menu">
       <div class="container">
-        <h2 class="section-heading text-center mb-2">Daftar Menu Kopi Senja</h2>
-        <p class="text-center text-muted mb-4">Pilih menu favoritmu, atur jumlahnya, lalu lanjutkan ke pemesanan online.</p>
+        <div class="menu-heading text-center">
+          <span class="menu-eyebrow">Pilihan favorit</span>
+          <h2 class="section-heading mb-2">Daftar Menu Kopi Senja</h2>
+          <p class="text-muted mb-0">Temukan rasa favoritmu, dari kopi racikan hingga makanan pendamping yang menggoda.</p>
+        </div>
         <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" id="filter-kategori"></div>
         <div id="menu-catalog"></div>
       </div>
@@ -214,24 +247,38 @@
     <!-- FOOTER -->
     <footer>
       <div class="container">
-        <div class="row g-4">
-          <div class="col-md-4">
-            <h4>Kopi Senja</h4>
-            <p>Pakuwon Mall Jogja, Jl. Ring Road Utara Sanggrahan Lt UG-48, Kaliwaru, Condongcatur, Kec. Depok, Kabupaten Sleman, Daerah Istimewa Yogyakarta 55281</p>
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="navbar-brand footer-logo" href="#page-top"><span class="logo">KS</span>Kopi Senja</a>
+            <p>Tempat sederhana untuk menikmati kopi hangat, suasana senja, dan momen bersama orang terdekat.</p>
           </div>
-          <div class="col-md-4">
+          <div class="footer-column">
             <h4>Kontak</h4>
-            <p class="mb-1">WhatsApp: <a href="https://wa.me/6282223419252">0822-2341-9252</a></p>
-            <p>Email: <a href="mailto:halo@kopisenja.id">halo@kopisenja.id</a></p>
+            <a class="footer-link" href="https://wa.me/6282223419252" target="_blank" rel="noopener">
+              <i class="fa-brands fa-whatsapp"></i>
+              <span>0822-2341-9252</span>
+            </a>
+            <a class="footer-link" href="mailto:halo@kopisenja.id">
+              <i class="fa-solid fa-envelope"></i>
+              <span>halo@kopisenja.id</span>
+            </a>
           </div>
-          <div class="col-md-4">
+          <div class="footer-column">
             <h4>Media Sosial</h4>
-            <p class="mb-1">Instagram: <a href="https://www.instagram.com/senjacoffee_id?evlk=YWliMmxzOHFldXdw" target="_blank" rel="noopener">@kopisenja</a></p>
-            <p>TikTok: <a href="https://www.tiktok.com/@senjacoffee_id?_r=1&_t=ZS-9CL1LC8ba3c" target="_blank" rel="noopener">@kopisenja</a></p>
+            <a class="footer-link" href="https://www.instagram.com/senjacoffee_id?evlk=YWliMmxzOHFldXdw" target="_blank" rel="noopener">
+              <i class="fa-brands fa-instagram"></i>
+              <span>@kopisenja</span>
+            </a>
+            <a class="footer-link" href="https://www.tiktok.com/@senjacoffee_id?_r=1&_t=ZS-9CL1LC8ba3c" target="_blank" rel="noopener">
+              <i class="fa-brands fa-tiktok"></i>
+              <span>@kopisenja</span>
+            </a>
           </div>
         </div>
-        <hr class="border-secondary mt-4" />
-        <p class="small mb-0 text-center">&copy; 2026 Kopi Senja</p>
+        <div class="footer-bottom">
+          <p class="mb-0">&copy; 2026 Kopi Senja</p>
+          <p class="mb-0">Pakuwon Mall Jogja, Sleman</p>
+        </div>
       </div>
     </footer>
 
@@ -252,6 +299,10 @@
           <button class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
         </div>
       </div>
+
+      <button class="back-to-top d-none" id="back-to-top" type="button" aria-label="Kembali ke atas">
+        <i class="fa-solid fa-chevron-up"></i>
+      </button>
     </div>
 
     <!-- Bootstrap core JS -->
