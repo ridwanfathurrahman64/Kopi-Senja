@@ -187,7 +187,7 @@ h4,
   backdrop-filter: blur(8px);
 }
 .masthead h1 {
-  font-size: clamp(2.4rem, 7vw, 4.5rem);
+  font-size: clamp(2.35rem, 5.4vw, 4rem);
   font-weight: 700;
   line-height: 1.05;
   text-shadow: 0 12px 35px rgba(0, 0, 0, 0.28);
@@ -197,6 +197,7 @@ h4,
 }
 .masthead .lead {
   max-width: 670px;
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
   margin-inline: auto;
   color: rgba(255, 255, 255, 0.88);
 }
@@ -256,16 +257,19 @@ h4,
   box-shadow: 0 16px 32px rgba(242, 163, 59, 0.34);
 }
 .btn-glass {
-  border: 1px solid rgba(255, 255, 255, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 50rem;
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--espresso);
   font-weight: 700;
   backdrop-filter: blur(10px);
+  box-shadow: 0 12px 28px rgba(36, 20, 15, 0.14);
 }
 .btn-glass:hover {
-  background: rgba(255, 255, 255, 0.18);
-  color: #fff;
+  background: #fff;
+  color: var(--espresso);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(36, 20, 15, 0.2);
 }
 section.page-section {
   padding: 5.5rem 0;
